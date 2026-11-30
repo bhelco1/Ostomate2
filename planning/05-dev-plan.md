@@ -553,6 +553,27 @@ installed), and they hold no user data. Record this in 06-security-privacy.md.
   exactly one event with the right source. An old `ostomate://` sticker still logs on the
   Pixel. On an iPhone with no Shortcuts automation, the banner opens Ostomate and logs.
 
+### TRIAL-01 — Month of parallel logging: no change lost ✅ (2026-10-30 → 11-30)
+After QR scans went unsaved on the Pixel on Oct 18–20 and 25 (fixed and audited in PR #46),
+Bobby logged every bag and flange change three ways for a month: on the Pixel, on the iPhone
+and on paper. The three were compared weekly from data pulled off each phone (database and
+scan log) and a photo of the paper sheet.
+
+Result: **no app lost a change.** From Oct 30 to Nov 30 each phone holds 39 events (31 bags,
+8 flanges), and every one pairs with the other phone's within minutes. Stock fell by exactly
+that much on both (bags 169 → 138, flanges 15 → 7). Every QR scan and NFC tap that reached
+the app was logged: each RECEIVED in the scan log has its LOGGED. Weeks 1–5 all passed.
+
+Every difference found was outside the app's logging:
+- Nov 14: a bag missed on the iPhone because its free 7-day signing profile had expired and
+  the app wouldn't open; added by hand. Release builds don't expire this way.
+- Nov 17: a QR scan that never reached the app (no RECEIVED on either phone); logged with the
+  button instead.
+- Nov 11 (time written wrong), Nov 24 (not written down): paper errors; both phones agreed.
+- Nov 26: a bag logged on the iPhone by Calendar while away, and added to the Pixel later.
+
+Data copies from each comparison are kept outside the repo, in `~/Projects/Ostomate2-trial-data/`.
+
 ---
 
 ## Phase 3 — Release Preparation
